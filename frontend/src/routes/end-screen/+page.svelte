@@ -10,15 +10,6 @@
 	import Led from "$lib/components/ground-system/Led.svelte";
 	import { gameState } from "$lib/components/ground-system/GameState.svelte";
 
-	// README.md.
-	const TEAM = [
-		"Macsen Casaus",
-		"Susan Hamilton",
-		"Isaac Lagoy",
-		"Owen Shadburne",
-		"David Zhang",
-	];
-
 	const LED_MS = 300;
 
 	const scenario = gameState.scenario;
@@ -45,10 +36,6 @@
 					{ text: `>   ${scenario.author.toUpperCase()}` },
 				]
 			: []),
-		{ text: "> TEAM", class: label },
-		...TEAM.map((name) => ({ text: `>   ${name.toUpperCase()}` })),
-		{ text: "> SPONSOR", class: label },
-		{ text: ">   LOCKHEED MARTIN" },
 		{ text: "> END OF TRANSMISSION", class: label },
 	];
 
@@ -92,7 +79,7 @@
 			class="grid grid-cols-[1.15fr_1fr] items-center gap-[3vw] p-[3vw]"
 		>
 			<div class="flex flex-col items-center gap-6">
-				<div class="relative aspect-[167/82] w-full">
+				<div class="relative aspect-167/82 w-full">
 					<div class="absolute inset-0 overflow-hidden">
 						<img
 							src={endScreen}
@@ -106,7 +93,7 @@
 					{/each}
 				</div>
 				<p
-					class="glow text-[length:min(1vw,1.8vh)] tracking-[0.5em] text-white/70"
+					class="glow text-[min(1vw,1.8vh)] tracking-[0.5em] text-white/70"
 				>
 					SOJOURN
 				</p>
